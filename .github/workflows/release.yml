@@ -40,6 +40,7 @@ jobs:
         run: cargo build --release --workspace
 
       - name: Package portable archive and installer payload
+        id: package
         shell: pwsh
         run: |
           $ref = "${{ github.ref_name }}"
@@ -53,12 +54,40 @@ jobs:
               $version = '2.0.0'
             }
           }
+          "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
           ./package.ps1 -Version $version -SkipBuild
-        id: package
+
+      - name: Extract release notes from CHANGELOG.md
+        id: notes
+        shell: pwsh
+        run: |
+          $version = "${{ steps.package.outputs.version }}"
+          $outPath = "dist/release-notes.md"
+          $hasNotes = "false"
+          if (Test-Path "CHANGELOG.md") {
+            $content = Get-Content "CHANGELOG.md" -Raw
+            $pattern = '(?ms)^##\s+\[' + [regex]::Escape($version) + '\][^\r\n]*\r?\n(.*?)(?=^##\s+\[|\z)'
+            $m = [regex]::Match($content, $pattern)
+            if ($m.Success) {
+              $section = $m.Groups[1].Value.Trim()
+              # Promote ### section headings to ## for GitHub Release readability
+              $section = [regex]::Replace($section, '(?m)^###\s+', '## ')
+              $body = "# OpenCleaner $version`r`n`r`n$section`r`n"
+              Set-Content -Path $outPath -Value $body -Encoding utf8
+              $hasNotes = "true"
+            }
+          }
+          if ($hasNotes -ne "true") {
+            Set-Content -Path $outPath -Value "# OpenCleaner $version`r`n" -Encoding utf8
+          }
+          "has_notes=$hasNotes" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
 
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
+          name: OpenCleaner ${{ steps.package.outputs.version }}
+          body_path: dist/release-notes.md
+          generate_release_notes: ${{ steps.notes.outputs.has_notes != 'true' }}
           files: |
             dist/OpenCleaner-*-Portable.zip
             dist/OpenCleaner-*-Installer.zip
@@ -66,4 +95,3 @@ jobs:
             dist/OpenCleaner-*-RELEASE.json
             target/release/opencleaner-ui.exe
             target/release/opencleaner-cli.exe
-          generate_release_notes: true
