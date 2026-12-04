@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+:root {
+  --oc-bg: #f5f6f7;
+  --oc-sidebar: #fafafa;
+  --oc-card: #ffffff;
+  --oc-card-elevated: #f6f7f9;
+  --oc-input: #f0f2f5;
+  --oc-hover: rgba(15, 23, 42, 0.035);
+  --oc-active-row: rgba(15, 23, 42, 0.06);
+  --oc-border: rgba(15, 23, 42, 0.08);
+  --oc-border-strong: rgba(15, 23, 42, 0.15);
+  --oc-inset-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --oc-text: #111317;
+  --oc-text-muted: #5a6270;
+  --oc-text-subtle: #7d8594;
+  --oc-accent: #059669;
+  --oc-accent-fg: #ffffff;
+  --oc-accent-soft: rgba(5, 150, 105, 0.10);
+  --oc-accent-border: rgba(5, 150, 105, 0.26);
+  --oc-warn: #954d14;
+  --oc-warn-bg: rgba(149, 77, 20, 0.09);
+  --oc-danger: #a12b42;
+  --oc-danger-bg: rgba(161, 43, 66, 0.10);
+  --oc-ok: #059669;
+  --oc-ok-bg: rgba(5, 150, 105, 0.10);
+  --oc-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+html.dark {
+  --oc-bg: #0c0d0f;
+  --oc-sidebar: #111215;
+  --oc-card: #15171b;
+  --oc-card-elevated: #1b1e23;
+  --oc-input: #0e1013;
+  --oc-hover: rgba(255, 255, 255, 0.04);
+  --oc-active-row: rgba(255, 255, 255, 0.065);
+  --oc-border: rgba(255, 255, 255, 0.075);
+  --oc-border-strong: rgba(255, 255, 255, 0.14);
+  --oc-inset-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --oc-text: #eef0f3;
+  --oc-text-muted: #8a9099;
+  --oc-text-subtle: #60666f;
+  --oc-accent: #34d399;
+  --oc-accent-fg: #052016;
+  --oc-accent-soft: rgba(52, 211, 153, 0.11);
+  --oc-accent-border: rgba(52, 211, 153, 0.28);
+  --oc-warn: #f5b971;
+  --oc-warn-bg: rgba(245, 185, 113, 0.11);
+  --oc-danger: #f07b87;
+  --oc-danger-bg: rgba(240, 123, 135, 0.11);
+  --oc-ok: #34d399;
+  --oc-ok-bg: rgba(52, 211, 153, 0.11);
+  --oc-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background-color: var(--oc-bg);
+  color: var(--oc-text);
+  font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--oc-border-strong);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--oc-text-muted);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+@keyframes oc-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.oc-animate-in {
+  animation: oc-fade-in 110ms ease-out;
+}
+
+.oc-card {
+  background: var(--oc-card);
+  border: 1px solid var(--oc-border);
+  border-radius: 10px;
+  box-shadow: var(--oc-inset-highlight), var(--oc-shadow);
+}
+
+.oc-row-hover {
+  transition: background-color 110ms ease;
+}
+
+.oc-row-hover:hover {
+  background-color: var(--oc-hover);
+}
+
+.oc-btn-primary {
+  background: var(--oc-accent);
+  color: var(--oc-accent-fg);
+  font-weight: 500;
+  border-radius: 7px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition: filter 120ms ease, opacity 120ms ease;
+}
+
+.oc-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.oc-btn-primary:active:not(:disabled) {
+  filter: brightness(0.96);
+}
+
+.oc-btn-primary:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.oc-btn-secondary {
+  background: var(--oc-card-elevated);
+  color: var(--oc-text);
+  border: 1px solid var(--oc-border-strong);
+  font-weight: 500;
+  border-radius: 7px;
+  transition: background-color 120ms ease, border-color 120ms ease, opacity 120ms ease;
+}
+
+.oc-btn-secondary:hover:not(:disabled) {
+  background: var(--oc-active-row);
+  border-color: var(--oc-border-strong);
+}
+
+.oc-btn-secondary:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
