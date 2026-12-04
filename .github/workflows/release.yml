@@ -31,6 +31,9 @@ jobs:
         run: npm run build
 
       - name: Test
+        env:
+          TEMP: ${{ runner.temp }}
+          TMP: ${{ runner.temp }}
         run: cargo test --workspace
 
       - name: Build release
