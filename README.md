@@ -62,12 +62,12 @@ Au démarrage, OpenCleaner vérifie silencieusement la dernière release GitHub.
 
 ## Compiler depuis les sources
 
-Prérequis : **Rust** (stable, MSVC x64 sous Windows) et **Node.js 22+** (`pnpm` ou `npm`).
+Prérequis : **Rust** (stable, MSVC x64 sous Windows) et **Node.js 22+** (`npm`).
 
 ```powershell
 # 1. Construire le frontend React
-pnpm --dir ui install --frozen-lockfile
-pnpm --dir ui run build
+npm --prefix ui install --no-audit --no-fund
+npm --prefix ui run build
 
 # 2. Tester et compiler le workspace Rust
 cargo test --workspace

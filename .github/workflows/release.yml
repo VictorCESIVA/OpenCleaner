@@ -15,24 +15,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 9
-
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: 'pnpm'
-          cache-dependency-path: ui/pnpm-lock.yaml
 
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
 
       - name: Install UI dependencies
-        run: pnpm --dir ui install --frozen-lockfile
+        run: npm --prefix ui install --no-audit --no-fund
 
       - name: Build UI bundle
-        run: pnpm --dir ui run build
+        run: npm --prefix ui run build
 
       - name: Test
         run: cargo test --workspace
