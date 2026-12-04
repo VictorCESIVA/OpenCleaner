@@ -14,8 +14,14 @@ $installer = Join-Path $dist "OpenCleaner-$Version-win-x64-Installer"
 Push-Location $root
 try {
     if (-not $SkipBuild) {
-        npm --prefix ui run build
-        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        Push-Location (Join-Path $root 'ui')
+        try {
+            npm run build
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        }
+        finally {
+            Pop-Location
+        }
         cargo build --release --workspace --locked
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     }

@@ -3,8 +3,14 @@ $env:Path = "$env:USERPROFILE\.cargo\bin;$env:Path"
 Push-Location $PSScriptRoot
 try {
     Write-Host '=== UI build ==='
-    npm --prefix ui run build
-    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+    Push-Location (Join-Path $PSScriptRoot 'ui')
+    try {
+        npm run build
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+    }
+    finally {
+        Pop-Location
+    }
 
     Write-Host '=== cargo test --workspace ==='
     cargo test --workspace

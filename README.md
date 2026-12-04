@@ -66,8 +66,10 @@ Prérequis : **Rust** (stable, MSVC x64 sous Windows) et **Node.js 22+** (`npm`)
 
 ```powershell
 # 1. Construire le frontend React
-npm --prefix ui install --no-audit --no-fund
-npm --prefix ui run build
+Push-Location ui
+npm install --no-audit --no-fund
+npm run build
+Pop-Location
 
 # 2. Tester et compiler le workspace Rust
 cargo test --workspace

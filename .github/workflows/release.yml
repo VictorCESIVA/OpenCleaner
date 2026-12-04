@@ -23,10 +23,12 @@ jobs:
       - uses: Swatinem/rust-cache@v2
 
       - name: Install UI dependencies
-        run: npm --prefix ui install --no-audit --no-fund
+        working-directory: ui
+        run: npm install --no-audit --no-fund
 
       - name: Build UI bundle
-        run: npm --prefix ui run build
+        working-directory: ui
+        run: npm run build
 
       - name: Test
         run: cargo test --workspace

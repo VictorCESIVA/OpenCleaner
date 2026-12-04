@@ -2,8 +2,14 @@ $ErrorActionPreference = 'Stop'
 $env:Path = "$env:USERPROFILE\.cargo\bin;$env:Path"
 Push-Location $PSScriptRoot
 try {
-    npm --prefix ui run build
-    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+    Push-Location (Join-Path $PSScriptRoot 'ui')
+    try {
+        npm run build
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+    }
+    finally {
+        Pop-Location
+    }
     cargo build --workspace --all-targets
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     cargo test --workspace
